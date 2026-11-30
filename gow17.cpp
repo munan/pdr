@@ -590,7 +590,9 @@ void gow17::ChemInit_(const double *y) {
     k10h_ = 1.3e-9 * exp(-53300.0 / T);
     ncrH_ = pow(10, (3.0 - 0.416 * logT4 - 0.327 * logT4*logT4));
     ncrH2_ = pow(10, (4.845 - 1.3 * logT4 + 1.62 * logT4*logT4));
-    ncr = 1. / ( y[iH_]/ncrH_ + y[iH2_]/ncrH2_ );
+    // Glover & Mac Low (2007) eq. 27 counts H2 by H nuclei (their x_H2 = 2 n_H2/n);
+    // y[iH2_] is n_H2/n_H, so the H2 term carries a factor 2
+    ncr = 1. / ( y[iH_]/ncrH_ + 2.0*y[iH2_]/ncrH2_ );
     n2ncr = nH_ / ncr;
     k2body_[15] = pow(10, log10(k9h_) *  n2ncr/(1. + n2ncr)
                          + log10(k9l_) / (1. + n2ncr)) * nH_;
